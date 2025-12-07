@@ -1,0 +1,539 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Amazon Business - Smart Business Buying</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Amazon Ember', Arial, sans-serif;
+        }
+        
+        body {
+            background-color: #f6f6f6;
+            color: #0f1111;
+            line-height: 1.5;
+        }
+        
+        /* Header Styles */
+        .header {
+            background-color: #232f3e;
+            padding: 15px 0;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+        }
+        
+        .nav-container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 0 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .logo {
+            display: flex;
+            align-items: center;
+        }
+        
+        .logo-icon {
+            color: #ff9900;
+            font-size: 28px;
+            margin-right: 8px;
+        }
+        
+        .logo-text {
+            color: white;
+            font-size: 24px;
+            font-weight: bold;
+        }
+        
+        .nav-menu {
+            display: flex;
+            list-style: none;
+        }
+        
+        .nav-item {
+            margin: 0 15px;
+            position: relative;
+        }
+        
+        .nav-link {
+            color: #ffffff;
+            text-decoration: none;
+            font-size: 14px;
+            font-weight: 500;
+            padding: 8px 0;
+            display: flex;
+            align-items: center;
+        }
+        
+        .nav-link:hover {
+            color: #ff9900;
+        }
+        
+        .dropdown::after {
+            content: "▼";
+            font-size: 10px;
+            margin-left: 5px;
+        }
+        
+        .account-section {
+            display: flex;
+            align-items: center;
+        }
+        
+        .account-btn {
+            background-color: transparent;
+            color: white;
+            border: 1px solid #8d9096;
+            padding: 8px 15px;
+            border-radius: 3px;
+            font-size: 14px;
+            cursor: pointer;
+            margin-right: 10px;
+            transition: all 0.3s;
+        }
+        
+        .account-btn:hover {
+            background-color: #ff9900;
+            border-color: #ff9900;
+        }
+        
+        .language-selector {
+            color: white;
+            font-size: 14px;
+            display: flex;
+            align-items: center;
+            cursor: pointer;
+        }
+        
+        /* Hero Section */
+        .hero-section {
+            background: linear-gradient(to right, #232f3e, #37475a);
+            padding: 60px 20px;
+            text-align: center;
+        }
+        
+        .hero-content {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+        
+        .hero-title {
+            color: white;
+            font-size: 48px;
+            font-weight: 700;
+            margin-bottom: 20px;
+        }
+        
+        .hero-subtitle {
+            color: #dddddd;
+            font-size: 20px;
+            margin-bottom: 40px;
+            max-width: 600px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+        
+        .cta-buttons {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            margin-top: 30px;
+        }
+        
+        .cta-primary {
+            background-color: #ff9900;
+            color: #232f3e;
+            border: none;
+            padding: 15px 30px;
+            border-radius: 4px;
+            font-size: 18px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: background-color 0.3s;
+            text-decoration: none;
+            display: inline-block;
+        }
+        
+        .cta-primary:hover {
+            background-color: #ff8c00;
+        }
+        
+        .cta-secondary {
+            background-color: transparent;
+            color: white;
+            border: 2px solid white;
+            padding: 15px 30px;
+            border-radius: 4px;
+            font-size: 18px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+            text-decoration: none;
+            display: inline-block;
+        }
+        
+        .cta-secondary:hover {
+            background-color: white;
+            color: #232f3e;
+        }
+        
+        /* Features Section */
+        .features-section {
+            max-width: 1400px;
+            margin: 50px auto;
+            padding: 0 20px;
+        }
+        
+        .section-title {
+            text-align: center;
+            font-size: 32px;
+            margin-bottom: 40px;
+            color: #232f3e;
+        }
+        
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+        }
+        
+        .feature-card {
+            background-color: white;
+            border-radius: 8px;
+            padding: 30px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+            transition: transform 0.3s;
+        }
+        
+        .feature-card:hover {
+            transform: translateY(-5px);
+        }
+        
+        .feature-icon {
+            color: #ff9900;
+            font-size: 40px;
+            margin-bottom: 20px;
+        }
+        
+        .feature-title {
+            font-size: 22px;
+            margin-bottom: 15px;
+            color: #232f3e;
+        }
+        
+        .feature-desc {
+            color: #565959;
+            font-size: 16px;
+        }
+        
+        /* Footer */
+        .footer {
+            background-color: #232f3e;
+            color: white;
+            padding: 40px 20px;
+            margin-top: 60px;
+        }
+        
+        .footer-content {
+            max-width: 1400px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            flex-wrap: wrap;
+        }
+        
+        .footer-links {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 40px;
+        }
+        
+        .link-group h3 {
+            font-size: 16px;
+            margin-bottom: 15px;
+            color: #ff9900;
+        }
+        
+        .link-group ul {
+            list-style: none;
+        }
+        
+        .link-group li {
+            margin-bottom: 8px;
+        }
+        
+        .link-group a {
+            color: #dddddd;
+            text-decoration: none;
+            font-size: 14px;
+        }
+        
+        .link-group a:hover {
+            color: white;
+            text-decoration: underline;
+        }
+        
+        .copyright {
+            text-align: center;
+            margin-top: 40px;
+            padding-top: 20px;
+            border-top: 1px solid #37475a;
+            color: #999;
+            font-size: 14px;
+        }
+        
+        /* Browser Section */
+        .browser-section {
+            max-width: 1200px;
+            margin: 40px auto;
+            padding: 0 20px;
+            text-align: center;
+        }
+        
+        .browser-icons {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 30px;
+            margin-top: 20px;
+        }
+        
+        .browser-icon {
+            background-color: white;
+            border-radius: 10px;
+            padding: 15px;
+            width: 100px;
+            height: 100px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+        }
+        
+        .browser-icon i {
+            font-size: 40px;
+            margin-bottom: 10px;
+            color: #555;
+        }
+        
+        .browser-icon span {
+            font-size: 14px;
+            color: #333;
+        }
+        
+        /* Responsive */
+        @media (max-width: 768px) {
+            .nav-menu {
+                display: none;
+            }
+            
+            .hero-title {
+                font-size: 36px;
+            }
+            
+            .cta-buttons {
+                flex-direction: column;
+                align-items: center;
+            }
+            
+            .cta-primary, .cta-secondary {
+                width: 100%;
+                max-width: 300px;
+                text-align: center;
+            }
+            
+            .footer-content {
+                flex-direction: column;
+            }
+            
+            .footer-links {
+                justify-content: space-between;
+                width: 100%;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header class="header">
+        <div class="nav-container">
+            <div class="logo">
+                <div class="logo-icon">amazon</div>
+                <div class="logo-text">business</div>
+            </div>
+            
+            <ul class="nav-menu">
+                <li class="nav-item"><a href="#" class="nav-link">Solutions <span class="dropdown"></span></a></li>
+                <li class="nav-item"><a href="#" class="nav-link">Supplies <span class="dropdown"></span></a></li>
+                <li class="nav-item"><a href="#" class="nav-link">Delivery</a></li>
+                <li class="nav-item"><a href="#" class="nav-link">Industries <span class="dropdown"></span></a></li>
+                <li class="nav-item"><a href="#" class="nav-link">Business Prime <span class="dropdown"></span></a></li>
+                <li class="nav-item"><a href="#" class="nav-link">Resources <span class="dropdown"></span></a></li>
+            </ul>
+            
+            <div class="account-section">
+                <button class="account-btn">Sign in</button>
+                <div class="language-selector">English <span class="dropdown"></span></div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero-section">
+        <div class="hero-content">
+            <h1 class="hero-title">Smart business buying</h1>
+            <p class="hero-subtitle">Streamline your purchasing with innovative tools and unmatched selection.</p>
+            
+            <div class="cta-buttons">
+                <a href="https://business.amazon.com/?ref_=ab_reg_bounty&tag=babyshop07c-20" class="cta-primary" target="_blank">Create a free account</a>
+                <a href="#" class="cta-secondary">Contact sales</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Features Section -->
+    <section class="features-section">
+        <h2 class="section-title">Why Choose Amazon Business?</h2>
+        
+        <div class="features-grid">
+            <div class="feature-card">
+                <div class="feature-icon">
+                    <i class="fas fa-chart-line"></i>
+                </div>
+                <h3 class="feature-title">Business-Only Pricing</h3>
+                <p class="feature-desc">Access exclusive pricing and quantity discounts available only to business customers.</p>
+            </div>
+            
+            <div class="feature-card">
+                <div class="feature-icon">
+                    <i class="fas fa-users-cog"></i>
+                </div>
+                <h3 class="feature-title">Multi-User Accounts</h3>
+                <p class="feature-desc">Create accounts for your team with customized approval workflows and spending controls.</p>
+            </div>
+            
+            <div class="feature-card">
+                <div class="feature-icon">
+                    <i class="fas fa-shipping-fast"></i>
+                </div>
+                <h3 class="feature-title">Fast Delivery</h3>
+                <p class="feature-desc">Get reliable, fast shipping options including Business Prime with free shipping on eligible items.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Browser Compatibility -->
+    <section class="browser-section">
+        <h2 class="section-title">Works Everywhere You Do</h2>
+        <p>Access Amazon Business on all your devices and browsers</p>
+        
+        <div class="browser-icons">
+            <div class="browser-icon">
+                <i class="fab fa-chrome"></i>
+                <span>Chrome</span>
+            </div>
+            <div class="browser-icon">
+                <i class="fab fa-firefox"></i>
+                <span>Firefox</span>
+            </div>
+            <div class="browser-icon">
+                <i class="fab fa-safari"></i>
+                <span>Safari</span>
+            </div>
+            <div class="browser-icon">
+                <i class="fab fa-edge"></i>
+                <span>Edge</span>
+            </div>
+            <div class="browser-icon">
+                <i class="fab fa-android"></i>
+                <span>Android</span>
+            </div>
+            <div class="browser-icon">
+                <i class="fab fa-apple"></i>
+                <span>iOS</span>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="footer-content">
+            <div class="footer-links">
+                <div class="link-group">
+                    <h3>Solutions</h3>
+                    <ul>
+                        <li><a href="#">Procurement</a></li>
+                        <li><a href="#">Spend Management</a></li>
+                        <li><a href="#">Analytics</a></li>
+                    </ul>
+                </div>
+                
+                <div class="link-group">
+                    <h3>Industries</h3>
+                    <ul>
+                        <li><a href="#">Healthcare</a></li>
+                        <li><a href="#">Education</a></li>
+                        <li><a href="#">Government</a></li>
+                    </ul>
+                </div>
+                
+                <div class="link-group">
+                    <h3>Resources</h3>
+                    <ul>
+                        <li><a href="#">Blog</a></li>
+                        <li><a href="#">Case Studies</a></li>
+                        <li><a href="#">Webinars</a></li>
+                    </ul>
+                </div>
+                
+                <div class="link-group">
+                    <h3>Support</h3>
+                    <ul>
+                        <li><a href="#">Help Center</a></li>
+                        <li><a href="#">Contact Us</a></li>
+                        <li><a href="#">Training</a></li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+        
+        <div class="copyright">
+            <p>&copy; 2023 Amazon Business. All rights reserved.</p>
+            <p>Your referral link: <a href="https://business.amazon.com/?ref_=ab_reg_bounty&tag=babyshop07c-20" style="color:#ff9900;">https://business.amazon.com/?ref_=ab_reg_bounty&tag=babyshop07c-20</a></p>
+        </div>
+    </footer>
+
+    <script>
+        // Simple interactive functionality
+        document.addEventListener('DOMContentLoaded', function() {
+            // Make CTA button more prominent
+            const ctaButton = document.querySelector('.cta-primary');
+            
+            ctaButton.addEventListener('mouseenter', function() {
+                this.style.transform = 'scale(1.05)';
+            });
+            
+            ctaButton.addEventListener('mouseleave', function() {
+                this.style.transform = 'scale(1)';
+            });
+            
+            // Add click tracking for the referral link
+            const referralLink = document.querySelector('a[href*="babyshop07c-20"]');
+            if(referralLink) {
+                referralLink.addEventListener('click', function() {
+                    console.log('Referral link clicked - tracking conversion');
+                    // Here you would typically send data to analytics
+                });
+            }
+        });
+    </script>
+</body>
+</html>
